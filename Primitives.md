@@ -43,7 +43,7 @@ b := 17.4f
 
 <h2>Char values</h2>
 
-To create char, write character surrounded with ''' symbol. Symbol '\' can be used to write spetial symbol. Same as in C like string value.
+To create char, write character surrounded with ' symbol. Symbol '\\' can be used to write spetial symbol. Same as in C like string value.
 
 ```java
 
@@ -78,7 +78,7 @@ d := "c:\\somefolder\\anotherfolder\\data.xml"
 ```
 
 To start a python like string, start with triple symbol '"""' , and end line with it.
-There are no special symbols, so '\n' will be kept as '\n'. Single and double symbols of '"' will be threated as string simbols.
+There are no special symbols, so '\n' will be kept as '\n'. Single and double symbols of '"' do no effect.
 
 ```java
 line := """
