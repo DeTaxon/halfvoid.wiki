@@ -1,21 +1,26 @@
 
 <h2>Integer values</h2>
 
-By default number is a 32 bit signed integer, base of 10. Basicly regular number.
+By default number is a 32 bit signed integer, base of 10. Basicly regular C++ number.
 
 ```java
 a := 15
 b := -7
 ```
 
-To change bit size suffixes needs to be applyed.
+To change bit size apply suffix.
 * l - 64 bit signed
 * ul - 64 bit unsigned
+
+```java
+a := 16l
+b := 67ul
+
+```
 
 To change base system prefix needs to added.
 
 For hex base system use 0x . It's case insensitive, so both a-f or A-F can be used.
-
 For base of 8 you start number with zero.
 
 ```java
