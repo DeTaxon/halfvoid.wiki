@@ -111,7 +111,7 @@ d := """
 <h2>Ranges</h2>
 
 Range is pair of two integer values. It have start and end. While creating range both values are included.
-Usually used for cyckes, checks and splices.
+Usually used for cycles, checks and splices.
 
 ```java
 x := 1..15
@@ -120,7 +120,7 @@ for c : 'a'..'z'
 {
     printf("letter %c\n",c)
     if c in 'a'..'f'
-        printf("can be used as hex\n")
+        printf("can be used as hex letter\n")
 }
 
 //splice example
