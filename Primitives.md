@@ -79,11 +79,11 @@ Note that both types of string are multiline. And if after start there are maybe
 ```java
 
 a := "
-    Single line string,this hidden new line will be addeed ->
+    Single line string, this hidden new line will be addeed ->
     "
 b := "This lines will be part of string
     Four line string
-    Note that tabs/spaces before \" in below line will be added to string
+    Note that tabs/spaces before \" in line below will be added to string
     "
 c := "
     This is\nSomehow
@@ -96,8 +96,38 @@ d := """
 
 ```
 
-
-
 <h2>Arrays</h2>
 
+Here is an examples of array.
+
+```java
+
+nums := ![1,2,3,4]
+emptyArray := ![]
+
+c := 16
+d := 17
+runTimeArray := ![c,c,d,d,6]
+
+FunctionCall(![1,2,3])
+
+```
+
+Right now there is no way to specify type of array. First compiler checks function that uses array, and will use type of input variable.
+Then it will try to find type that will be best to hold all of their types. Empty array can only be used for function calls.
+
+If all of the input values are constants, array will be constant, and will be created at compile time.
+If at leas one of the inputs  is a variable, array will be created at run time.
+String literals are constants so array !["abc","efg","xyz"] will be created at compile time.
+
 <h2>Tuples</h2>
+
+Here is an examples to create tuple.
+
+```java
+a := !{a,'abc",16}
+b := !{5.6,true}
+```
+
+Tuples are always created at run time.
+
