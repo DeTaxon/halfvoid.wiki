@@ -85,6 +85,14 @@ b := "This lines will be part of string
     Four line string
     Note that tabs/spaces before \" in below line will be added to string
     "
+c := "
+    This is\nSomehow
+    Four line\nString
+"
+d := """
+    This is\n weird
+    Two line\n string
+"""
 
 ```
 
