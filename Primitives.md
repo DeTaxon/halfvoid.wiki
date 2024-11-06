@@ -108,6 +108,28 @@ d := """
 
 ```
 
+<h2>Ranges</h2>
+
+Range is pair of two integer values. It have start and end. While creating range both values are included.
+Usually used for cyckes, checks and splices.
+
+```java
+x := 1..15
+
+for c : 'a'..'z'
+{
+    printf("letter %c\n",c)
+    if c in 'a'..'f'
+        printf("can be used as hex\n")
+}
+
+//splice example
+strValue := StringSpan("abc Hello World! cba")
+prefix := strValue[0..4] // first number is how many numbers to remove from start, second is lenght of expected string
+neededValue := strValue[4..-4] // if second number is negative, it means how many letter remove from end
+
+```
+
 <h2>Arrays</h2>
 
 Here is an examples of array.
