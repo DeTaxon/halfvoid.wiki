@@ -41,6 +41,18 @@ b := 17.4f
 
 ```
 
+<h2>Char values</h2>
+
+To create char, write character surrounded with ''' symbol. Symbol '\' can be used to write spetial symbol. Same as in C like string value.
+
+```java
+
+a := 'a'
+b := '\n'
+c := '\\'
+
+```
+
 <h2>String values</h2>
 
 String value is array of letters, ended by terminating value of zero.
@@ -117,7 +129,7 @@ Right now there is no way to specify type of array. First compiler checks functi
 Then it will try to find type that will be best to hold all of their types. Empty array can only be used for function calls.
 
 If all of the input values are constants, array will be constant, and will be created at compile time.
-If at leas one of the inputs  is a variable, array will be created at run time.
+If at least one of the inputs  is a variable, array will be created at run time.
 String literals are constants so array !["abc","efg","xyz"] will be created at compile time.
 
 <h2>Tuples</h2>
@@ -125,7 +137,7 @@ String literals are constants so array !["abc","efg","xyz"] will be created at c
 Here is an examples to create tuple.
 
 ```java
-a := !{a,'abc",16}
+a := !{a,"abc",16}
 b := !{5.6,true}
 ```
 
