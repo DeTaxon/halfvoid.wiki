@@ -18,7 +18,7 @@ b := 67ul
 
 ```
 
-To change base system prefix needs to added.
+By adding prefix you can change base system.
 
 For hex base system use 0x . It's case insensitive, so both a-f or A-F can be used.
 For base of 8 you start number with zero.
@@ -27,6 +27,7 @@ For base of 8 you start number with zero.
 a := 0xFFFFFFFF
 b := 0xFeabAC17
 c := 0777
+d := -016
 ```
 
 
@@ -45,7 +46,12 @@ b := 17.4f
 String value is array of letters, ended by terminating value of zero.
 There are two ways to write string.
 
-To start a C like string, you start with one sumbol '"', and end with it.
+To start a C like string, you start with one sumbol '"', and end line with it. Unlike C it's multiline.
+There are special symbols can be used. They start with symbol '\'.
+* '\n' - to write a new line
+* '\t' - to wrtie tab
+* '\\' - to write symbol '\'
+* For other symbols first symbol '\' is ignored, so '\z' becomes 'z'
 
 ```java
 a := "string value"
@@ -59,6 +65,31 @@ d := "c:\\somefolder\\anotherfolder\\data.xml"
 
 ```
 
+To start a python like string, start with triple symbol '"""' , and end line with it.
+There are no special symbols, so '\n' will be kept as '\n'. Single and double symbols of '"' will be threated as string simbols.
+
+```java
+line := """
+    printf("line inside line\n")
+"""
+```
+
+Note that both types of string are multiline. And if after start there are maybe tabs/spaces and new line AND before end there are maybe tabs/spaces, first and last line will be removed.
+
+```java
+
+a := "
+    Single line string,this hidden new line will be addeed ->
+    "
+b := "This lines will be part of string
+    Four line string
+    Note that tabs/spaces before \" in below line will be added to string
+    "
+
+```
+
 
 
 <h2>Arrays</h2>
+
+<h2>Tuples</h2>
