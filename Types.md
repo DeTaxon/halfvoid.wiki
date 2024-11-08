@@ -77,6 +77,7 @@ y := ArrayView.{int}^
 ```
 
 Array view is actualy a pointer to class. So variable **can be null** and will be by default.
+But they act more like C# references. Cycle for will fail for raw pointer to class.
 
 
 <h3>Optional</h3>
