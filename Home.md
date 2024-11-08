@@ -1,1 +1,1 @@
-Welcome to the halfvoid wiki!
+Hello
