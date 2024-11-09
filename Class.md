@@ -89,7 +89,7 @@ main := !(char^[] args) -> void
 }
 ```
 
-There is a keyword 'super'. This can be used to call function with same name from parent class.
+There is a keyword 'super'. This can be used to call function with same name in parent class.
 
 It is possible to overload operators. Here is a list of operators that can be overloaded.
 ```java
