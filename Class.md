@@ -2,7 +2,7 @@ Note that there are no multiple inheretance and no abstract functions.
 Access to field and methods are done by operator point. If variable is pointer to class, it's dereferenced by default.
 Otherwise it's kinda same as C++.
 
-<h2>Field</h2>
+<h2>Fields</h2>
 
 Class field created by operator :=
 On left side is name of variable. On right side type of variable.
@@ -138,7 +138,7 @@ main := !(char^[] args) -> void
 
 ```
 
-<h2>Constructor</h2>
+<h2>Constructors</h2>
 
 Constructor is method names 'this'. It can be used in variable creation.
 Unlike C++ it can be used at any moment, any amount of times. And calling virtual methods actually uses virtual table.
@@ -180,8 +180,8 @@ main := !(char^[] args) -> void
 
 <h3>Virtual methods</h3>
 
-By adding keyword 'virtual' , you make it virtual.
-In example above you can see it.
+By adding keyword 'virtual', you make it virtual.
+Same as C++, function of created class will be called, even if it was downcasted to parent type.
 
 <h3>Virtual fields</h3>
 
