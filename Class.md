@@ -58,7 +58,7 @@ classBefore := class
 
     }
 }
-className := class extend classBefore
+className := class extends classBefore
 {
     x := int
     TestMethod := !() -> void
@@ -183,6 +183,8 @@ main := !(char^[] args) -> void
 By adding keyword 'virtual', you make it virtual.
 Same as C++, function of created class will be called, even if it was downcasted to parent type.
 
+You can **not** have overloaded virtual functions. Virtual functions with same name.
+
 <h3>Virtual fields</h3>
 
 Also fields can be virtual. So field exist somewhere on virtual table.
@@ -252,8 +254,129 @@ Keyword 'posion' can be combined with 'virtual'. And can be applyed to virtual f
 <h2>Inheritance</h2>
 
 Same as C++, but there is no multiple inheretance and virtual inheretance.
+To inherit use keyword 'extends'. In source code you can see 'extend'. It's my typo, but can also be used.
 
 <h2>Casts</h2>
+
+There is no dynamic cast. Changing pointer type will change it even if it is incorrect.
+You have to check type yourself.
+
+Operator 'is' checks if variable is exact type.
+
+```java
+subClass := class extend TGCObject
+{
+    x := int
+}
+
+SomeFunction := !(TGCObject^ val) -> void
+{
+    if val is subClass
+    {
+        thisClass := val->{subClass^}
+        thisClass.x = 15
+
+        //old way of checking type
+    }
+    if val is subClass
+    {
+        val.x = 15
+
+        //new way, variable val is automaticly casted
+    }
+}
+```
+
+Operator 'is in' checks if variable is this class, or other class who inherits it.
+
+```java
+subClass := class extend TGCObject
+{
+    x := int
+}
+subClass2 := class extend subClass
+{
+    y := int
+}
+
+SomeFunction := !(TGCObject^ val) -> void
+{
+    if val is in subClass
+    {
+        //this still will be working for subClass2
+    }
+}
+```
+
+For easier use you can add operator 'not' to make 'is not' and 'is not in'.
+
 <h2>Namespaces</h2>
+
+Namespace is a way to group functions.
+
+```java
+
+SomeClass := class
+{
+    x := int
+
+    "=" := !(int newX) -> void
+    {
+        x = newX
+    }
+
+    Twice := fake
+    {
+        "=" := !(int newX) -> void
+        {
+            x = newX*2
+        }
+    }
+}
+
+main := !(char^[] args) -> void
+{
+    val := SomeClass
+    val = 15
+
+    val.Twice = 20
+    assert(val.x == 40)
+
+
+    FileName := GetSomeName()
+
+    switch FileName.End
+    {
+    case ".bmp"
+        //code
+    case ".webp"
+        //code
+    }
+}
+
+
+```
+
 <h2>Packed class</h2>
+
+Use packed_class instead class to supress field aligment.
+Size of class below would be 24 bytes, but in packed version it's 16.
+
+```java
+someClass := packed_class
+{
+    x := int
+    y := double
+    z := int
+}
+regularClass := class
+{
+    x := int
+    // skipped 4 bytes so next type would start alignet
+    y := double
+    z := int
+    //extra 4 bytes because all class is aligned to 8 bytes.
+}
+
+```
 <h2>Changing virtual table</h2>
