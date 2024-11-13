@@ -310,9 +310,9 @@ SomeFunction := !(TGCObject^ val) -> void
 
 For easier use you can add operator 'not' to make 'is not' and 'is not in'.
 
-<h2>Namespaces</h2>
+<h2>Method groups</h2>
 
-Namespace is a way to group functions.
+Method groups are similare to namespaces but for classes. The idea is that you can call different functions for same class.
 
 ```java
 
@@ -325,7 +325,7 @@ SomeClass := class
         x = newX
     }
 
-    Twice := fake
+    Twice := #group
     {
         "=" := !(int newX) -> void
         {
@@ -380,3 +380,54 @@ regularClass := class
 
 ```
 <h2>Changing virtual table</h2>
+
+Virtual table pointer is public. You can access it by metadata field ->VTable.
+If on left side is varaible, then ->VTable is reference to pointer for that variable.
+If on left side is type, then ->VTable is pointer to virtual table of that class.
+
+Recomended to use function ->SetType in case in a future multiple inheritance will be implemented, and there will be multiple virtual table pointer.
+
+And of course that functionality is not safe, only do it if you understand what you are doing.
+
+```java
+
+className := class
+{
+    SomeFunction := virtual !() -> void
+    {
+        printf("hello\n")
+    }
+}
+
+className2 := class extend className
+{
+    SomeFunction := virtual !() -> void
+    {
+        printf("hi\n")
+        this->SetType(className3)
+    }
+}
+
+className3 := class extend className2
+{
+    SomeFunction := virtual !() -> void
+    {
+        printf("q\n")
+    }
+}
+
+main := !(char^[] args) -> int
+{
+	c := className
+	c.SomeFunction()
+	c->SetType(className2)
+	c.SomeFunction()
+	c.SomeFunction()
+
+    if c is className3
+        printf("check\n")
+    if c->VTable == className3->VTable //same check as above, but auto cast is skipped
+        printf("check\n")
+}
+
+```
