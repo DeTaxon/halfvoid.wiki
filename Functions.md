@@ -77,12 +77,12 @@ Default values are computed at call. Which make it useful for commands.
 ```java
 !(char^ fileName = #Caller()->FileName, int line = #Caller()->Line) -> void
 {
-    printf("i am called in %s at %i\n",fileName,line)
+    printf("i am called from %s at %i\n",fileName,line)
 }
 
 ```
 
-And default value can be static. That mean if caller did no pass variable, static variable will be created and passed to function.
+And default value can be static. That mean if caller did no pass variable, static variable will be created and passed to the function.
 Static default value promotes input variable to reference. But value must be constant or skipped.
 
 ```java
@@ -103,7 +103,39 @@ skipped := !(bool called = static) -> void
 
 ```
 
-<h2>Result type<h2>
+<h2>Result<h2>
+
+
+```java
+
+!() -> int
+{
+    return 15
+}
+
+!() -> ref int
+{
+    x := static int
+    return x
+}
+
+!() -> ref int
+{
+    x := static int
+    result = x&
+    return void
+}
+```
+
+In example above two last functions are same. Return call is setting varaible 'result' to expected value and leaving function (where in assembler result variable used).
+
+Every function have varaible 'result'. If result is reference, result is a pointer to result type.
+
+For simple types, result is a local varaible of that type.
+For static arrays, classes and pointers to reference counted classes (extends TGCObject) varaible is created by caller. And result is a reference to that variable, passed as hidden input varaiable.
+
+
+
 <h2>Local variables</h2>
 <h2>Static varaibles</h2>
 <h2>Template functions<h2>
