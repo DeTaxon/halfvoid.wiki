@@ -135,8 +135,61 @@ For simple types, result is a local varaible of that type.
 For static arrays, classes and pointers to reference counted classes (extends TGCObject) varaible is created by caller. And result is a reference to that variable, passed as hidden input varaiable.
 
 
-
 <h2>Local variables</h2>
+
+There are two ways to create variable.
+1) Creating by setting it's type.
+2) Creating by assigning value, type is same type as type of result (with exceptions).
+
+```java
+main := !(char^[] args) -> void
+{
+    var := int
+    var := 5
+
+    varRef := ref var
+}
+```
+
+If variable created by value, and type of variable is pointer to class, type of variable can change to fit some uses.
+Right now only function "=" can change type of variable.
+
+In example below variable created with type classLeft^, but assigned value of type classRight^. Usually it leads to compiler error.
+But compiler changes type of variable to classBase^ to make it work for both cases.
+
+Still work in progress. Moment where variable keeps it's original type is an accident.
+
+```java
+classBase := class extends TGCObject
+{
+
+}
+classLeft := class extends classBase
+{
+    x := int
+}
+classRight := class extends classBase
+{
+
+}
+
+main := !(char^[] args) -> void
+{
+    var := new classLeft
+    //here type of var is classLeft^
+    //but in the end, type of var is classBase^
+
+    var.x = 15
+
+    var = new classRight
+    //here type of var is classBase^, since this type can hold both types
+    //i know it makes more sence to make it classRight^, just not implemented yet
+
+    //var.x = 16 // fails to compile
+}
+
+```
+
 <h2>Static varaibles</h2>
 <h2>Template functions<h2>
 <h2>Decorators</h2>
