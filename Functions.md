@@ -190,6 +190,147 @@ main := !(char^[] args) -> void
 
 ```
 
-<h2>Static varaibles</h2>
+<h2>Static variables</h2>
+
+Like a C++ static variable, this variable is kinda same as global variable.
+Same object in memory for all function calls, preserve value after function.
+
+Static variables are per function, in function template each function will get it's own object.
+
+```java
+main := !(char^[] args) -> int
+{
+    x := static 5
+    y := static List.{int}
+}
+```
+
 <h2>Template functions<h2>
+
+Same as C++ template.
+
+.{} are for constants only. So no for local variables.
+Types are constants.
+
+```java
+Func := !(x) -> void
+{
+    y := x->Type
+}
+Func := !(@T x) -> void
+{
+    y := T
+}
+
+Func := !(@T left, T right) -> void
+{
+    //type of right must be same as type of left
+}
+Func := !(@T left, @T right) -> void
+{
+    //type T will be of type that fits best for both of types
+    // (float,int) -> float
+    // (int,float) -> float
+
+    //in case when both types are pointer to different classes, but both classes extend another class
+    //type T can become parent class to hold both classes
+}
+
+Func := !(List.{@T} arr) -> void
+{
+
+}
+Func := !(HashMap.{@Key,@Value} data) -> void
+{
+
+}
+
+Func := !(int x) .{@Y} -> int
+{
+    return x*Y
+}
+Func(5).{int->TypeSize}
+```
+
 <h2>Decorators</h2>
+
+Inspired by Python
+
+Decorator is a prefix. When it is used, expression inside is wrapped in lambda function.
+
+Because lambda function captures everything by reference, it is bad idea to use it after function quit.
+
+For example in library there is a decorator @work. This call pauses current task and pass execution to thread pool.
+
+```java
+
+"@twice call" := !(!()&->@T cb) -> T
+{
+    cb()
+    result = cb()
+}
+
+main := !()
+{
+    x := @twice printf("Hello world!\n")
+
+    y := @work @twice printf("oh hi %i\n",2 + RandInt(1..10))
+
+    @decorator_name expresstion_to_call
+}
+
+```
+
+
+<h2>Attributes</h2>
+
+```java
+Func := !(int x) -> void
+    #FilterBeConst(1)
+{
+
+}
+Func(1) //works
+Func(x) //fails
+```
+
+<h2>Marking functions</h2>
+
+There is a way to apply tag to function. Compiler does nothing with it itself. It's up to user to make tag usefull.
+
+For example there are 2 tag in standard library.
+CallAtstart - function will be called at start of program.
+ThreadBegin - function will be called the moment thread is created.
+
+```java
+Func := !() -> void
+    #Mark("CallAtStart")
+{
+
+}
+Func := !() -> void
+    #Mark("ThreadBegin")
+{
+
+}
+```
+
+Here is an example of utilizing tag.
+
+```java
+SomeFunction := !() -> void
+    #Mark("BlaBla")
+{
+
+}
+
+main := !(char^[] args) -> void
+{
+    for cb : #MarkedFunctions("BlaBla")
+    {
+        cb()
+    }
+}
+```
+
+
